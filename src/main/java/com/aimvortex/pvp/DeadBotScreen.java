@@ -16,7 +16,7 @@ public final class DeadBotScreen extends Screen {
     protected void init() {
 
         int center = this.width / 2;
-        int startY = this.height / 2 - 95;
+        int startY = this.height / 2 - 85;
 
         addRenderableWidget(
             Button.builder(
@@ -29,17 +29,25 @@ public final class DeadBotScreen extends Screen {
             Button.builder(
                 Component.literal("Remove NPC"),
                 button -> DeadBot.removeNPC()
-            ).bounds(center - 100, startY + 25, 200, 20).build()
+            ).bounds(center - 100, startY + 24, 200, 20).build()
         );
 
         addRenderableWidget(
             Button.builder(
-                Component.literal("Immortal: " + DeadBot.status(DeadBot.isImmortal())),
+                Component.literal("Equip Diamond Kit"),
+                button -> DeadBotEquipmentManager.equipDiamondKit()
+            ).bounds(center - 100, startY + 48, 200, 20).build()
+        );
+
+        addRenderableWidget(
+            Button.builder(
+                Component.literal("Immortal: " +
+                    DeadBot.status(DeadBot.isImmortal())),
                 button -> {
                     DeadBot.toggleImmortal();
                     refresh();
                 }
-            ).bounds(center - 100, startY + 50, 200, 20).build()
+            ).bounds(center - 100, startY + 72, 200, 20).build()
         );
 
         addRenderableWidget(
@@ -50,7 +58,7 @@ public final class DeadBotScreen extends Screen {
                     DeadBot.toggleContinuousShield();
                     refresh();
                 }
-            ).bounds(center - 100, startY + 75, 200, 20).build()
+            ).bounds(center - 100, startY + 96, 200, 20).build()
         );
 
         addRenderableWidget(
@@ -58,14 +66,14 @@ public final class DeadBotScreen extends Screen {
                 Component.literal("NPC Status: " +
                     (DeadBot.isNPCSpawned() ? "Spawned" : "Not Spawned")),
                 button -> refresh()
-            ).bounds(center - 100, startY + 100, 200, 20).build()
+            ).bounds(center - 100, startY + 120, 200, 20).build()
         );
 
         addRenderableWidget(
             Button.builder(
                 Component.literal("Close"),
                 button -> onClose()
-            ).bounds(center - 100, startY + 130, 200, 20).build()
+            ).bounds(center - 100, startY + 144, 200, 20).build()
         );
     }
 
