@@ -4,19 +4,18 @@
   "id": "deadbot",
   "version": "${version}",
   "name": "DeadBot",
-  "description": "A Minecraft PvP training mod featuring intelligent practice NPCs, movement drills and training statistics.",
-  "authors": [
-    "AimVortex"
-  ],
-  "environment": "server",
+  "description": "An advanced single-player PvP training mod.",
+  "authors": ["AimVortex"],
+  "environment": "*",
   "entrypoints": {
-    "main": [
+    "client": [
       "com.aimvortex.pvp.DeadBot"
     ]
   },
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "26.2",
-    "java": ">=25"
+    "java": ">=25",
+    "fabric-api": "*"
   }
 }
