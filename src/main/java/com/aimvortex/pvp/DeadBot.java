@@ -52,6 +52,13 @@ public final class DeadBot implements ClientModInitializer {
                             })
                         )
 
+                        .then(ClientCommands.literal("armor")
+                            .executes(context -> {
+                                DeadBotEquipmentManager.equipDiamondKit();
+                                return 1;
+                            })
+                        )
+
                         .then(ClientCommands.literal("immortal")
                             .executes(context -> {
                                 immortal = !immortal;
@@ -73,9 +80,11 @@ public final class DeadBot implements ClientModInitializer {
                                 "name",
                                 com.mojang.brigadier.arguments.StringArgumentType.word()
                             ).executes(context -> {
-                                npcName = com.mojang.brigadier.arguments.StringArgumentType.getString(
-                                    context, "name"
-                                );
+                                npcName =
+                                    com.mojang.brigadier.arguments.StringArgumentType.getString(
+                                        context, "name"
+                                    );
+
                                 send("§dNPC Name: §f" + npcName);
                                 return 1;
                             }))
@@ -88,6 +97,7 @@ public final class DeadBot implements ClientModInitializer {
                                     "§d/deadbot npc §7- Open GUI\n" +
                                     "§d/deadbot spawn §7- Spawn NPC\n" +
                                     "§d/deadbot remove §7- Remove NPC\n" +
+                                    "§d/deadbot armor §7- Apply Diamond Kit\n" +
                                     "§d/deadbot immortal §7- Toggle Immortal\n" +
                                     "§d/deadbot continuous §7- Toggle Shield\n" +
                                     "§d/deadbot name <name> §7- Rename NPC\n"
@@ -111,13 +121,10 @@ public final class DeadBot implements ClientModInitializer {
             "Tags:[\"deadbot_npc\"]}"
         );
 
-        for (String command :
-            DeadBotEquipmentCommands.getDiamondArmorCommands()) {
-            runServerCommand(command);
-        }
+        DeadBotEquipmentManager.equipDiamondKit();
 
         npcSpawned = true;
-        send("§aDeadBot NPC spawn and diamond equipment commands sent!");
+        send("§aDeadBot NPC spawn command sent!");
     }
 
     public static void removeNPC() {
@@ -141,9 +148,7 @@ public final class DeadBot implements ClientModInitializer {
     }
 
     public static void openGUI() {
-        Minecraft.getInstance().gui.setScreen(
-            new DeadBotScreen()
-        );
+        Minecraft.getInstance().gui.setScreen(new DeadBotScreen());
     }
 
     public static boolean isImmortal() {
