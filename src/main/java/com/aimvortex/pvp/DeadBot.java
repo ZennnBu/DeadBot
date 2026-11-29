@@ -35,6 +35,30 @@ public final class DeadBot implements ClientModInitializer {
                             })
                         )
 
+                        .then(ClientCommands.literal("spawn")
+                            .executes(context -> {
+                                runServerCommand(
+                                    "summon minecraft:mannequin ~ ~ ~ " +
+                                    "{profile:{texture:\"deadbot:entity/Wemmbu.png\"," +
+                                    "model:\"wide\"}," +
+                                    "CustomName:'{\"text\":\"Wemmbu\",\"color\":\"light_purple\"}'," +
+                                    "CustomNameVisible:1b," +
+                                    "immovable:1b," +
+                                    "Tags:[\"deadbot_npc\"]}"
+                                );
+                                return 1;
+                            })
+                        )
+
+                        .then(ClientCommands.literal("remove")
+                            .executes(context -> {
+                                runServerCommand(
+                                    "kill @e[type=minecraft:mannequin,tag=deadbot_npc]"
+                                );
+                                return 1;
+                            })
+                        )
+
                         .then(ClientCommands.literal("immortal")
                             .executes(context -> {
                                 immortal = !immortal;
@@ -56,6 +80,8 @@ public final class DeadBot implements ClientModInitializer {
                                 send(
                                     "§5§lDEADBOT COMMANDS\n" +
                                     "§d/deadbot npc §7- Open GUI\n" +
+                                    "§d/deadbot spawn §7- Spawn Wemmbu NPC\n" +
+                                    "§d/deadbot remove §7- Remove Wemmbu NPC\n" +
                                     "§d/deadbot immortal §7- Toggle Immortal\n" +
                                     "§d/deadbot continuous §7- Toggle Shield\n" +
                                     "§d/deadbot info §7- Mod Information"
@@ -80,6 +106,17 @@ public final class DeadBot implements ClientModInitializer {
         );
 
         System.out.println("[DeadBot] Client initialized!");
+    }
+
+    private static void runServerCommand(String command) {
+        Minecraft client = Minecraft.getInstance();
+
+        if (client.player == null || client.getConnection() == null) {
+            send("§cYou must be in a world!");
+            return;
+        }
+
+        client.getConnection().sendCommand(command);
     }
 
     public static void openGUI() {
