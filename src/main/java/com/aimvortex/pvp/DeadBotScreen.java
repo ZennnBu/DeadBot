@@ -1,6 +1,7 @@
 
 package com.aimvortex.pvp;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -13,6 +14,7 @@ public final class DeadBotScreen extends Screen {
 
     @Override
     protected void init() {
+
         int center = this.width / 2;
         int startY = this.height / 2 - 45;
 
@@ -23,7 +25,9 @@ public final class DeadBotScreen extends Screen {
                 ),
                 button -> {
                     DeadBot.toggleImmortal();
-                    this.minecraft.setScreen(new DeadBotScreen());
+                    Minecraft.getInstance().gui.setScreen(
+                        new DeadBotScreen()
+                    );
                 }
             ).bounds(center - 100, startY, 200, 20).build()
         );
@@ -36,7 +40,9 @@ public final class DeadBotScreen extends Screen {
                 ),
                 button -> {
                     DeadBot.toggleContinuousShield();
-                    this.minecraft.setScreen(new DeadBotScreen());
+                    Minecraft.getInstance().gui.setScreen(
+                        new DeadBotScreen()
+                    );
                 }
             ).bounds(center - 100, startY + 28, 200, 20).build()
         );
