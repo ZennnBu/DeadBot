@@ -8,6 +8,9 @@
   "authors": ["AimVortex"],
   "environment": "*",
   "entrypoints": {
+    "main": [
+      "com.aimvortex.pvp.DeadBotCommon"
+    ],
     "client": [
       "com.aimvortex.pvp.DeadBot"
     ]
