@@ -34,9 +34,7 @@ public final class DeadBotScreen extends Screen {
 
         addRenderableWidget(
             Button.builder(
-                Component.literal(
-                    "Immortal: " + DeadBot.status(DeadBot.isImmortal())
-                ),
+                Component.literal("Immortal: " + DeadBot.status(DeadBot.isImmortal())),
                 button -> {
                     DeadBot.toggleImmortal();
                     refresh();
@@ -46,10 +44,8 @@ public final class DeadBotScreen extends Screen {
 
         addRenderableWidget(
             Button.builder(
-                Component.literal(
-                    "Continuous Shield: " +
-                    DeadBot.status(DeadBot.hasContinuousShield())
-                ),
+                Component.literal("Continuous Shield: " +
+                    DeadBot.status(DeadBot.hasContinuousShield())),
                 button -> {
                     DeadBot.toggleContinuousShield();
                     refresh();
@@ -60,8 +56,7 @@ public final class DeadBotScreen extends Screen {
         addRenderableWidget(
             Button.builder(
                 Component.literal("NPC Status: " +
-                    (DeadBot.isNPCSpawned() ? "Spawned" : "Not Spawned")
-                ),
+                    (DeadBot.isNPCSpawned() ? "Spawned" : "Not Spawned")),
                 button -> refresh()
             ).bounds(center - 100, startY + 100, 200, 20).build()
         );
@@ -75,8 +70,6 @@ public final class DeadBotScreen extends Screen {
     }
 
     private void refresh() {
-        Minecraft.getInstance().gui.setScreen(
-            new DeadBotScreen()
-        );
+        Minecraft.getInstance().gui.setScreen(new DeadBotScreen());
     }
 }
