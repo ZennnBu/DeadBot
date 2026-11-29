@@ -16,6 +16,7 @@ public final class DeadBot implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+
         ClientCommandRegistrationCallback.EVENT.register(
             (dispatcher, registryAccess) -> {
 
@@ -37,7 +38,7 @@ public final class DeadBot implements ClientModInitializer {
                         .then(ClientCommands.literal("immortal")
                             .executes(context -> {
                                 immortal = !immortal;
-                                send("Immortal Mode: " + status(immortal));
+                                send("§5Immortal Mode: " + status(immortal));
                                 return 1;
                             })
                         )
@@ -45,7 +46,7 @@ public final class DeadBot implements ClientModInitializer {
                         .then(ClientCommands.literal("continuous")
                             .executes(context -> {
                                 continuousShield = !continuousShield;
-                                send("Continuous Shield: " + status(continuousShield));
+                                send("§5Continuous Shield: " + status(continuousShield));
                                 return 1;
                             })
                         )
@@ -82,9 +83,7 @@ public final class DeadBot implements ClientModInitializer {
     }
 
     public static void openGUI() {
-        Minecraft.getInstance().gui.setScreen(
-            new DeadBotScreen()
-        );
+        Minecraft.getInstance().setScreen(new DeadBotScreen());
     }
 
     public static boolean isImmortal() {
@@ -108,8 +107,13 @@ public final class DeadBot implements ClientModInitializer {
     }
 
     public static void send(String message) {
-        Minecraft.getInstance().gui.getChat().addMessage(
-            Component.literal(message)
-        );
+        Minecraft client = Minecraft.getInstance();
+
+        if (client.player != null) {
+            client.player.displayClientMessage(
+                Component.literal(message),
+                false
+            );
+        }
     }
 }
