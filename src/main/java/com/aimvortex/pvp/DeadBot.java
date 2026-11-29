@@ -13,6 +13,9 @@ public final class DeadBot implements ClientModInitializer {
 
     private static boolean immortal = false;
     private static boolean continuousShield = false;
+    private static boolean npcSpawned = false;
+
+    private static String npcName = "Wemmbu";
 
     @Override
     public void onInitializeClient() {
@@ -37,24 +40,14 @@ public final class DeadBot implements ClientModInitializer {
 
                         .then(ClientCommands.literal("spawn")
                             .executes(context -> {
-                                runServerCommand(
-                                    "summon minecraft:mannequin ~ ~ ~ " +
-                                    "{profile:{texture:\"deadbot:entity/Wemmbu.png\"," +
-                                    "model:\"wide\"}," +
-                                    "CustomName:'{\"text\":\"Wemmbu\",\"color\":\"light_purple\"}'," +
-                                    "CustomNameVisible:1b," +
-                                    "immovable:1b," +
-                                    "Tags:[\"deadbot_npc\"]}"
-                                );
+                                spawnNPC();
                                 return 1;
                             })
                         )
 
                         .then(ClientCommands.literal("remove")
                             .executes(context -> {
-                                runServerCommand(
-                                    "kill @e[type=minecraft:mannequin,tag=deadbot_npc]"
-                                );
+                                removeNPC();
                                 return 1;
                             })
                         )
@@ -62,7 +55,7 @@ public final class DeadBot implements ClientModInitializer {
                         .then(ClientCommands.literal("immortal")
                             .executes(context -> {
                                 immortal = !immortal;
-                                send("§5Immortal Mode: " + status(immortal));
+                                send("§5Immortal: " + status(immortal));
                                 return 1;
                             })
                         )
@@ -75,28 +68,29 @@ public final class DeadBot implements ClientModInitializer {
                             })
                         )
 
+                        .then(ClientCommands.literal("name")
+                            .then(ClientCommands.argument(
+                                "name",
+                                com.mojang.brigadier.arguments.StringArgumentType.word()
+                            ).executes(context -> {
+                                npcName = com.mojang.brigadier.arguments.StringArgumentType.getString(
+                                    context, "name"
+                                );
+                                send("§dNPC Name: §f" + npcName);
+                                return 1;
+                            }))
+                        )
+
                         .then(ClientCommands.literal("help")
                             .executes(context -> {
                                 send(
                                     "§5§lDEADBOT COMMANDS\n" +
                                     "§d/deadbot npc §7- Open GUI\n" +
-                                    "§d/deadbot spawn §7- Spawn Wemmbu NPC\n" +
-                                    "§d/deadbot remove §7- Remove Wemmbu NPC\n" +
+                                    "§d/deadbot spawn §7- Spawn NPC\n" +
+                                    "§d/deadbot remove §7- Remove NPC\n" +
                                     "§d/deadbot immortal §7- Toggle Immortal\n" +
                                     "§d/deadbot continuous §7- Toggle Shield\n" +
-                                    "§d/deadbot info §7- Mod Information"
-                                );
-                                return 1;
-                            })
-                        )
-
-                        .then(ClientCommands.literal("info")
-                            .executes(context -> {
-                                send(
-                                    "§5DeadBot v1.0.0\n" +
-                                    "§fMinecraft 26.2\n" +
-                                    "§fFabric Single-player Mod\n" +
-                                    "§7Developed by AimVortex"
+                                    "§d/deadbot name <name> §7- Rename NPC\n"
                                 );
                                 return 1;
                             })
@@ -105,7 +99,29 @@ public final class DeadBot implements ClientModInitializer {
             }
         );
 
-        System.out.println("[DeadBot] Client initialized!");
+        System.out.println("[DeadBot] Initialized!");
+    }
+
+    public static void spawnNPC() {
+        runServerCommand(
+            "summon minecraft:mannequin ~ ~ ~ " +
+            "{CustomName:'{\"text\":\"" + npcName + "\",\"color\":\"light_purple\"}'," +
+            "CustomNameVisible:1b," +
+            "immovable:1b," +
+            "Tags:[\"deadbot_npc\"]}"
+        );
+
+        npcSpawned = true;
+        send("§aDeadBot NPC spawn command sent!");
+    }
+
+    public static void removeNPC() {
+        runServerCommand(
+            "kill @e[type=minecraft:mannequin,tag=deadbot_npc]"
+        );
+
+        npcSpawned = false;
+        send("§cDeadBot NPC removal command sent!");
     }
 
     private static void runServerCommand(String command) {
@@ -131,6 +147,14 @@ public final class DeadBot implements ClientModInitializer {
 
     public static boolean hasContinuousShield() {
         return continuousShield;
+    }
+
+    public static boolean isNPCSpawned() {
+        return npcSpawned;
+    }
+
+    public static String getNPCName() {
+        return npcName;
     }
 
     public static void toggleImmortal() {
