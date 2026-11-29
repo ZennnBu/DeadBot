@@ -111,8 +111,13 @@ public final class DeadBot implements ClientModInitializer {
             "Tags:[\"deadbot_npc\"]}"
         );
 
+        for (String command :
+            DeadBotEquipmentCommands.getDiamondArmorCommands()) {
+            runServerCommand(command);
+        }
+
         npcSpawned = true;
-        send("§aDeadBot NPC spawn command sent!");
+        send("§aDeadBot NPC spawn and diamond equipment commands sent!");
     }
 
     public static void removeNPC() {
