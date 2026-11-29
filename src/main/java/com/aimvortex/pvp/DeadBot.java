@@ -83,10 +83,9 @@ public final class DeadBot implements ClientModInitializer {
                                 StringArgumentType.greedyString()
                             ).executes(context -> {
 
-                                String input =
-                                    StringArgumentType.getString(context, "name");
-
-                                npcName = DeadBotNameFormatter.format(input);
+                                npcName = DeadBotNameFormatter.format(
+                                    StringArgumentType.getString(context, "name")
+                                );
 
                                 send("§dNPC Name: §f" + npcName);
                                 return 1;
@@ -106,7 +105,7 @@ public final class DeadBot implements ClientModInitializer {
                                 send(
                                     "§5§lDEADBOT COMMANDS\n" +
                                     "§d/deadbot npc §7- Open GUI\n" +
-                                    "§d/deadbot spawn §7- Spawn NPC\n" +
+                                    "§d/deadbot spawn §7- Spawn Wemmbu NPC\n" +
                                     "§d/deadbot remove §7- Remove NPC\n" +
                                     "§d/deadbot armor §7- Apply Diamond Kit\n" +
                                     "§d/deadbot immortal §7- Toggle Immortal setting\n" +
@@ -129,18 +128,19 @@ public final class DeadBot implements ClientModInitializer {
             return;
         }
 
+        String safeName = npcName
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"");
+
         runServerCommand(
-            "summon minecraft:mannequin ~ ~ ~ " +
-            "{CustomName:'{\"text\":\"" + npcName + "\",\"color\":\"light_purple\"}'," +
-            "CustomNameVisible:1b," +
-            "immovable:1b," +
-            "Tags:[\"deadbot_npc\"]}"
+            "summon deadbot:wemmbu ~ ~ ~ " +
+            "{CustomName:'{\"text\":\"" + safeName +
+            "\",\"color\":\"light_purple\"}',CustomNameVisible:1b}"
         );
 
         npcSpawned = true;
 
-        send("§aDeadBot NPC spawn command sent!");
-        DeadBotEquipmentManager.equipDiamondKit();
+        send("§aWemmbu NPC spawn command sent!");
     }
 
     public static void removeNPC() {
@@ -149,11 +149,11 @@ public final class DeadBot implements ClientModInitializer {
         }
 
         runServerCommand(
-            "kill @e[type=minecraft:mannequin,tag=deadbot_npc]"
+            "kill @e[type=deadbot:wemmbu]"
         );
 
         npcSpawned = false;
-        send("§cDeadBot NPC removal command sent!");
+        send("§cWemmbu NPC removal command sent!");
     }
 
     private static boolean isInWorld() {
