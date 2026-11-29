@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
+import com.mojang.brigadier.arguments.StringArgumentType;
+
 public final class DeadBot implements ClientModInitializer {
 
     public static final String MOD_ID = "deadbot";
@@ -78,16 +80,25 @@ public final class DeadBot implements ClientModInitializer {
                         .then(ClientCommands.literal("name")
                             .then(ClientCommands.argument(
                                 "name",
-                                com.mojang.brigadier.arguments.StringArgumentType.word()
+                                StringArgumentType.greedyString()
                             ).executes(context -> {
-                                npcName =
-                                    com.mojang.brigadier.arguments.StringArgumentType.getString(
-                                        context, "name"
-                                    );
+
+                                String input =
+                                    StringArgumentType.getString(context, "name");
+
+                                npcName = DeadBotNameFormatter.format(input);
 
                                 send("§dNPC Name: §f" + npcName);
                                 return 1;
                             }))
+                        )
+
+                        .then(ClientCommands.literal("profiles")
+                            .executes(context -> {
+                                send("§5Total Profiles: §f"
+                                    + DeadBotProfileStats.getTotalProfiles());
+                                return 1;
+                            })
                         )
 
                         .then(ClientCommands.literal("help")
@@ -98,9 +109,10 @@ public final class DeadBot implements ClientModInitializer {
                                     "§d/deadbot spawn §7- Spawn NPC\n" +
                                     "§d/deadbot remove §7- Remove NPC\n" +
                                     "§d/deadbot armor §7- Apply Diamond Kit\n" +
-                                    "§d/deadbot immortal §7- Toggle Immortal\n" +
-                                    "§d/deadbot continuous §7- Toggle Shield\n" +
-                                    "§d/deadbot name <name> §7- Rename NPC\n"
+                                    "§d/deadbot immortal §7- Toggle Immortal setting\n" +
+                                    "§d/deadbot continuous §7- Toggle Shield setting\n" +
+                                    "§d/deadbot name <name> §7- Rename NPC\n" +
+                                    "§d/deadbot profiles §7- Show profile count\n"
                                 );
                                 return 1;
                             })
@@ -113,6 +125,10 @@ public final class DeadBot implements ClientModInitializer {
     }
 
     public static void spawnNPC() {
+        if (!isInWorld()) {
+            return;
+        }
+
         runServerCommand(
             "summon minecraft:mannequin ~ ~ ~ " +
             "{CustomName:'{\"text\":\"" + npcName + "\",\"color\":\"light_purple\"}'," +
@@ -121,13 +137,17 @@ public final class DeadBot implements ClientModInitializer {
             "Tags:[\"deadbot_npc\"]}"
         );
 
-        DeadBotEquipmentManager.equipDiamondKit();
-
         npcSpawned = true;
+
         send("§aDeadBot NPC spawn command sent!");
+        DeadBotEquipmentManager.equipDiamondKit();
     }
 
     public static void removeNPC() {
+        if (!isInWorld()) {
+            return;
+        }
+
         runServerCommand(
             "kill @e[type=minecraft:mannequin,tag=deadbot_npc]"
         );
@@ -136,15 +156,25 @@ public final class DeadBot implements ClientModInitializer {
         send("§cDeadBot NPC removal command sent!");
     }
 
-    private static void runServerCommand(String command) {
+    private static boolean isInWorld() {
         Minecraft client = Minecraft.getInstance();
 
         if (client.player == null || client.getConnection() == null) {
             send("§cYou must be in a world!");
+            return false;
+        }
+
+        return true;
+    }
+
+    private static void runServerCommand(String command) {
+        if (!isInWorld()) {
             return;
         }
 
-        client.getConnection().sendCommand(command);
+        Minecraft.getInstance()
+            .getConnection()
+            .sendCommand(command);
     }
 
     public static void openGUI() {
