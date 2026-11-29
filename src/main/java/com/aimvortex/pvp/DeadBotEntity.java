@@ -30,20 +30,13 @@ public final class DeadBotEntity extends PathfinderMob {
     protected void registerGoals() {
         super.registerGoals();
 
-        goalSelector.addGoal(
-            1,
-            new RandomStrollGoal(this, 0.8)
-        );
+        goalSelector.addGoal(1, new RandomStrollGoal(this, 0.8));
 
         goalSelector.addGoal(
             2,
             new LookAtPlayerGoal(this, Player.class, 8.0F)
         );
 
-        goalSelector.addGoal(
-            3,
-            new RandomLookAroundGoal(this)
-        );
+        goalSelector.addGoal(3, new RandomLookAroundGoal(this));
     }
 }
-t
