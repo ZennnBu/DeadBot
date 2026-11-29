@@ -16,7 +16,21 @@ public final class DeadBotScreen extends Screen {
     protected void init() {
 
         int center = this.width / 2;
-        int startY = this.height / 2 - 45;
+        int startY = this.height / 2 - 95;
+
+        addRenderableWidget(
+            Button.builder(
+                Component.literal("Spawn " + DeadBot.getNPCName()),
+                button -> DeadBot.spawnNPC()
+            ).bounds(center - 100, startY, 200, 20).build()
+        );
+
+        addRenderableWidget(
+            Button.builder(
+                Component.literal("Remove NPC"),
+                button -> DeadBot.removeNPC()
+            ).bounds(center - 100, startY + 25, 200, 20).build()
+        );
 
         addRenderableWidget(
             Button.builder(
@@ -25,11 +39,9 @@ public final class DeadBotScreen extends Screen {
                 ),
                 button -> {
                     DeadBot.toggleImmortal();
-                    Minecraft.getInstance().gui.setScreen(
-                        new DeadBotScreen()
-                    );
+                    refresh();
                 }
-            ).bounds(center - 100, startY, 200, 20).build()
+            ).bounds(center - 100, startY + 50, 200, 20).build()
         );
 
         addRenderableWidget(
@@ -40,18 +52,31 @@ public final class DeadBotScreen extends Screen {
                 ),
                 button -> {
                     DeadBot.toggleContinuousShield();
-                    Minecraft.getInstance().gui.setScreen(
-                        new DeadBotScreen()
-                    );
+                    refresh();
                 }
-            ).bounds(center - 100, startY + 28, 200, 20).build()
+            ).bounds(center - 100, startY + 75, 200, 20).build()
+        );
+
+        addRenderableWidget(
+            Button.builder(
+                Component.literal("NPC Status: " +
+                    (DeadBot.isNPCSpawned() ? "Spawned" : "Not Spawned")
+                ),
+                button -> refresh()
+            ).bounds(center - 100, startY + 100, 200, 20).build()
         );
 
         addRenderableWidget(
             Button.builder(
                 Component.literal("Close"),
-                button -> this.onClose()
-            ).bounds(center - 100, startY + 65, 200, 20).build()
+                button -> onClose()
+            ).bounds(center - 100, startY + 130, 200, 20).build()
+        );
+    }
+
+    private void refresh() {
+        Minecraft.getInstance().gui.setScreen(
+            new DeadBotScreen()
         );
     }
 }
