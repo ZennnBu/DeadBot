@@ -16,62 +16,50 @@ public final class DeadBot implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-
         ClientCommandRegistrationCallback.EVENT.register(
             (dispatcher, registryAccess) -> {
-
                 dispatcher.register(
                     ClientCommands.literal("deadbot")
-
                         .executes(context -> {
                             openGUI();
                             return 1;
                         })
-
                         .then(ClientCommands.literal("npc")
                             .executes(context -> {
                                 openGUI();
                                 return 1;
                             })
                         )
-
                         .then(ClientCommands.literal("immortal")
                             .executes(context -> {
                                 immortal = !immortal;
-                                send("§5Immortal Mode: " + status(immortal));
+                                send("Immortal Mode: " + status(immortal));
                                 return 1;
                             })
                         )
-
                         .then(ClientCommands.literal("continuous")
                             .executes(context -> {
                                 continuousShield = !continuousShield;
-                                send("§5Continuous Shield: " + status(continuousShield));
+                                send("Continuous Shield: " + status(continuousShield));
                                 return 1;
                             })
                         )
-
                         .then(ClientCommands.literal("help")
                             .executes(context -> {
-                                send(
-                                    "§5§lDEADBOT COMMANDS\n" +
-                                    "§d/deadbot npc §7- Open NPC GUI\n" +
-                                    "§d/deadbot immortal §7- Toggle Immortal Mode\n" +
-                                    "§d/deadbot continuous §7- Toggle Continuous Shield\n" +
-                                    "§d/deadbot info §7- Mod Information"
-                                );
+                                send("§5§lDEADBOT COMMANDS\n" +
+                                    "§d/deadbot npc §7- Open GUI\n" +
+                                    "§d/deadbot immortal §7- Toggle Immortal\n" +
+                                    "§d/deadbot continuous §7- Toggle Shield\n" +
+                                    "§d/deadbot info §7- Mod Information");
                                 return 1;
                             })
                         )
-
                         .then(ClientCommands.literal("info")
                             .executes(context -> {
-                                send(
-                                    "§5DeadBot §7v1.0.0\n" +
+                                send("§5DeadBot v1.0.0\n" +
                                     "§fMinecraft 26.2\n" +
                                     "§fFabric Single-player Mod\n" +
-                                    "§7Developed by AimVortex"
-                                );
+                                    "§7Developed by AimVortex");
                                 return 1;
                             })
                         )
@@ -110,7 +98,7 @@ public final class DeadBot implements ClientModInitializer {
         Minecraft client = Minecraft.getInstance();
 
         if (client.player != null) {
-            client.player.displayClientMessage(
+            client.gui.setOverlayMessage(
                 Component.literal(message),
                 false
             );
