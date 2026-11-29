@@ -12,7 +12,6 @@ public final class DeadBotNPCData {
 
     private boolean immortal = false;
     private boolean continuousShield = false;
-
     private boolean spawned = false;
 
     public String getName() {
@@ -31,6 +30,15 @@ public final class DeadBotNPCData {
 
     public double getCurrentHealth() {
         return currentHealth;
+    }
+
+    // Compatibility methods
+    public double getHealth() {
+        return currentHealth;
+    }
+
+    public void setHealth(double health) {
+        setCurrentHealth(health);
     }
 
     public void setMaxHealth(double health) {
