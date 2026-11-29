@@ -12,7 +12,8 @@
       "com.aimvortex.pvp.DeadBotCommon"
     ],
     "client": [
-      "com.aimvortex.pvp.DeadBot"
+      "com.aimvortex.pvp.DeadBot",
+      "com.aimvortex.pvp.DeadBotRendererRegistration"
     ]
   },
   "depends": {
