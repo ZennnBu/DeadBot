@@ -1,14 +1,14 @@
 
 package com.aimvortex.pvp;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public final class DeadBotSkin {
 
-    public static final ResourceLocation WEMMBU =
-        ResourceLocation.fromNamespaceAndPath(
+    public static final Identifier WEMMBU =
+        Identifier.fromNamespaceAndPath(
             "deadbot",
-            "textures/entity/Wemmbu.png"
+            "textures/entity/wemmbu.png"
         );
 
     private DeadBotSkin() {
