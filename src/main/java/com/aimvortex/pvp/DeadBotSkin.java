@@ -8,7 +8,7 @@ public final class DeadBotSkin {
     public static final ResourceLocation WEMMBU =
         ResourceLocation.fromNamespaceAndPath(
             "deadbot",
-            "textures/entity/wemmbu.png"
+            "textures/entity/Wemmbu.png"
         );
 
     private DeadBotSkin() {
